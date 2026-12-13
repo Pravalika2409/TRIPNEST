@@ -1,0 +1,40 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f4f6f8; color: #1d2733; }
+header { background: #1f3a5f; color: white; text-align: center; padding: 24px 16px; }
+header h1, header p { margin: 4px 0; }
+main { max-width: 1000px; margin: auto; padding: 16px; }
+label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+input, select { padding: 8px; font: inherit; }
+.filters, .card, .summary { background: white; border-radius: 10px; padding: 16px; box-shadow: 0 1px 4px #0002; }
+.filters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px; }
+.layout { display: grid; grid-template-columns: 1fr 280px; gap: 16px; align-items: start; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+.card { border: 2px solid transparent; }
+.card.selected { border-color: #1f3a5f; }
+button { width: 100%; padding: 10px; border: 0; border-radius: 6px; background: #1f3a5f; color: white; cursor: pointer; }
+.summary label { margin-bottom: 12px; }
+.total { font-size: 20px; font-weight: bold; }
+@media (max-width: 700px) {
+  .filters, .layout { grid-template-columns: 1fr; }
+}
+
+nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+nav button { width: auto; background: white; color: #1f3a5f; }
+nav button.active { background: #1f3a5f; color: white; }
+.filters { grid-template-columns: 2fr 1fr; }
+.box { background: white; border-radius: 10px; padding: 16px; box-shadow: 0 1px 4px #0002; }
+.box label { margin-bottom: 12px; }
+.narrow { max-width: 600px; margin: auto; }
+.row { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid #ddd; padding: 8px 0; }
+button.link { background: none; color: #1f3a5f; text-decoration: underline; padding: 6px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; border-bottom: 1px solid #ddd; padding: 8px 4px; }
+.demo { color: #a40000; font-weight: bold; text-align: center; }
+@media print { header, .no-print { display: none; } body { background: white; } .box { box-shadow: none; } }
+input, select { min-width: 0; max-width: 100%; }
+@media (max-width: 700px) {
+  .filters, .layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+.userbar { display: flex; gap: 12px; justify-content: flex-end; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+.userbar button { width: auto; }
